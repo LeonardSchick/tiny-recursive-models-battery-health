@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3d49">
+  <meta name="description" content="Leonard Schick's master's thesis on recursive Transformer models for battery state-of-health prediction. Explore the thesis, presentation and prediction refinement videos.">
+  <meta property="og:title" content="Recursive models for battery health — Leonard Schick">
+  <meta property="og:description" content="A master's thesis on compact recursive models for time-series regression. Read the thesis, browse the slides and watch predictions refine.">
+  <meta property="og:type" content="website">
+  <title>Recursive models for battery health · Leonard Schick</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#overview" aria-label="Leonard Schick, overview">Leonard Schick<span class="wordmark-detail">Master’s thesis, 2026</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#demos">Demos</a>
+        <a href="#presentation" data-open-document="presentation">Presentation</a>
+        <a href="#thesis" data-open-document="thesis">Thesis</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero page-width" id="overview" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Machine learning · Time-series regression</p>
+        <h1 id="hero-title">Recursive models<br>for <em>battery health.</em></h1>
+        <p class="hero-description">Adapting recursive Transformer models to forecast battery degradation and estimate state of health from voltage, current and temperature.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#demos">Watch the models</a>
+          <a class="button secondary" href="#thesis" data-open-document="thesis">Read the thesis</a>
+        </div>
+        <p class="affiliation">Chalmers University of Technology<br>University of Gothenburg</p>
+      </div>
+      <a class="cover-link" href="#thesis" data-open-document="thesis" aria-label="Read Exploring Tiny Recursive Models for Time-Series Regression: Battery State-of-Health Prediction">
+        <div class="paper-cover"><img src="assets/images/thesis-cover.png" width="778" height="1100" alt="Cover of Leonard Schick’s master’s thesis, Exploring Tiny Recursive Models for Time-Series Regression: Battery State-of-Health Prediction" fetchpriority="high"></div>
+        <span class="cover-caption">Explore the full thesis</span>
+      </a>
+    </section>
+    <div class="study-facts page-width" aria-label="Study scope">
+      <p><strong>368</strong><span>battery cells</span></p>
+      <p><strong>6</strong><span>public datasets</span></p>
+      <p><strong>8 MB</strong><span>model-size budget</span></p>
+      <p class="facts-note">Compact recursive models,<br>evaluated on battery time series.</p>
+    </div>
+    <section class="demos-section page-width" id="demos" aria-labelledby="demos-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Inside the prediction</p><h2 id="demos-title">Watch the estimate refine.</h2></div>
+        <p>A look inside the Hierarchical Recursive Regression Model (HRRM), from its first estimate to its refined prediction.</p>
+      </div>
+      <div class="demo-tabs" role="tablist" aria-label="Prediction demonstrations">
+        <button id="demo-tab-hierarchy" class="demo-tab" role="tab" aria-selected="true" aria-controls="demo-panel" data-demo="hierarchy">Hierarchy in action</button>
+        <button id="demo-tab-single" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="single">Single-cell refinement</button>
+        <button id="demo-tab-online" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="online">Online estimation</button>
+      </div>
+      <div class="demo-panel" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-hierarchy">
+        <div class="video-stage">
+          <video id="demo-video" controls playsinline preload="metadata" poster="assets/images/hrrm_refinement.jpg" aria-label="HRRM forecast refinement across three hierarchy levels">
+            <source src="assets/videos/hrrm_refinement.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="assets/videos/hrrm_refinement.mp4">Open the video</a>.
+          </video>
+        </div>
+        <div class="demo-caption">
+          <div><h3 id="demo-title">One forecast, three levels</h3><p id="demo-description">A recorded forward pass on a held-out cell. The three hierarchy levels update at different frequencies. Coloured curves show their decoded predictions; black shows the measured state of health.</p></div>
+          <div class="playback-control"><label for="playback-rate">Playback speed</label><select id="playback-rate"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+        </div>
+      </div>
+      <div class="task-notes">
+        <article><span class="task-label">Early-cycle forecasting</span><h3>How will this cell age?</h3><p>The first ten cycles of voltage, current and temperature are used to predict a length-normalised state-of-health trajectory.</p></article>
+        <article><span class="task-label">Online point estimation</span><h3>How healthy is it now?</h3><p>A moving window of the most recent ten cycles is used to estimate the cell’s current state of health.</p></article>
+      </div>
+    </section>
+    <section class="reading-section" id="documents" aria-labelledby="documents-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <div><p class="eyebrow">Read & explore</p><h2 id="documents-title">The work in full.</h2></div>
+          <p>Browse the presentation for an overview, or read the thesis for the methods, experiments and results.</p>
+        </div>
+        <div class="document-reader" id="document-reader">
+          <div class="document-tabs" role="tablist" aria-label="Select a document">
+            <button id="presentation" class="document-tab" role="tab" aria-selected="true" aria-controls="document-panel" data-document="presentation">Presentation<span>Slides</span></button>
+            <button id="thesis" class="document-tab" role="tab" aria-selected="false" aria-controls="document-panel" tabindex="-1" data-document="thesis">Master’s thesis<span>Full text</span></button>
+            <a id="document-open" class="document-open" href="assets/documents/presentation.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+          <div class="reader-toolbar" aria-label="Document controls">
+            <div class="page-controls"><button id="previous-page" class="reader-button" type="button" disabled>Previous</button><label class="page-input-label" for="page-number">Page</label><input id="page-number" type="number" value="1" min="1" aria-label="Page number" inputmode="numeric"><span class="page-total">of <span id="page-count">—</span></span><button id="next-page" class="reader-button" type="button" disabled>Next</button></div>
+            <div class="zoom-controls"><button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="fit-page" class="reader-button" type="button" title="Fit to width">Fit</button><button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="fullscreen" class="icon-button fullscreen-button" type="button" aria-label="View document fullscreen" title="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div id="document-panel" role="tabpanel" aria-labelledby="presentation" tabindex="0">
+            <div class="pdf-viewport" id="pdf-viewport" aria-busy="true">
+              <div id="reader-status" class="reader-status" role="status">Loading presentation…</div>
+              <canvas id="pdf-canvas" aria-label="Presentation, page 1"></canvas>
+            </div>
+          </div>
+          <div class="reader-footer"><span id="document-caption">Master’s thesis presentation</span><a id="document-download" href="assets/documents/presentation.pdf" download="Leonard_Schick_Presentation.pdf">Download PDF</a></div>
+        </div>
+        <div class="publication-note"><div><h3>University publication</h3><p>Exploring Tiny Recursive Models for Time-Series Regression:<br class="desktop-break"> Battery State-of-Health Prediction</p></div><a href="https://hdl.handle.net/2077/93321" target="_blank" rel="noopener">View in GUPEA</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer page-width"><p>Leonard Schick</p><p>Master’s thesis, 2026<br>Chalmers University of Technology & University of Gothenburg</p><a href="#overview">Back to top</a></footer>
+  <noscript><div class="noscript-note page-width">To use the document viewer, enable JavaScript. You can also <a href="assets/documents/thesis.pdf">open the thesis PDF</a> or <a href="assets/documents/presentation.pdf">open the presentation PDF</a> directly.</div></noscript>
+</body>
+</html>
