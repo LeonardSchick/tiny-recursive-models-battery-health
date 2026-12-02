@@ -64,31 +64,16 @@ speed.addEventListener('change', () => { video.playbackRate = Number(speed.value
 if (window.matchMedia('(max-width: 620px)').matches) selectDemo('single');
 
 const heroVideo = document.querySelector('#hero-video');
-const heroToggle = document.querySelector('#hero-motion-toggle');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-let heroPaused = motionPreference.matches;
 let heroVisible = true;
 heroVideo.muted = true;
 heroVideo.playbackRate = 6;
 function updateHeroPlayback() {
-  const shouldPlay = !heroPaused && heroVisible && !document.hidden && video.paused;
-  if (shouldPlay) heroVideo.play().catch(error => {
-    if (error.name === 'NotAllowedError') {
-      heroPaused = true;
-      heroToggle.textContent = 'Play background';
-    }
-  });
+  const shouldPlay = !motionPreference.matches && heroVisible && !document.hidden && video.paused;
+  if (shouldPlay) heroVideo.play().catch(() => { /* Keep the poster if autoplay is unavailable. */ });
   else heroVideo.pause();
-  heroToggle.textContent = heroPaused ? 'Play background' : 'Pause background';
 }
-heroToggle.addEventListener('click', () => {
-  heroPaused = !heroPaused;
-  updateHeroPlayback();
-});
-motionPreference.addEventListener('change', event => {
-  heroPaused = event.matches;
-  updateHeroPlayback();
-});
+motionPreference.addEventListener('change', updateHeroPlayback);
 new IntersectionObserver(entries => {
   heroVisible = entries[0].isIntersecting;
   updateHeroPlayback();
