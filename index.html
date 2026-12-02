@@ -52,26 +52,24 @@
         <div><p class="eyebrow">Inside the prediction</p><h2 id="demos-title">Watch the estimate refine.</h2></div>
         <p>A look inside the Hierarchical Recursive Regression Model (HRRM), from its first estimate to its refined prediction.</p>
       </div>
-      <div class="demo-tabs" role="tablist" aria-label="Prediction demonstrations">
-        <button id="demo-tab-hierarchy" class="demo-tab" role="tab" aria-selected="true" aria-controls="demo-panel" data-demo="hierarchy">Hierarchy in action</button>
-        <button id="demo-tab-single" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="single">Early cycle forecasting</button>
-        <button id="demo-tab-online" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="online">Online point estimation</button>
-      </div>
-      <div class="demo-panel" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-hierarchy">
-        <div class="video-stage">
-          <video id="demo-video" controls playsinline preload="metadata" poster="assets/images/hrrm_refinement.jpg" aria-label="HRRM forecast refinement across three hierarchy levels">
-            <source src="assets/videos/hrrm_refinement.mp4" type="video/mp4">
-            Your browser does not support embedded video. <a href="assets/videos/hrrm_refinement.mp4">Open the video</a>.
-          </video>
+      <div class="demo-viewer">
+        <div class="demo-tabs" role="tablist" aria-label="Prediction demonstrations">
+          <button id="demo-tab-hierarchy" class="demo-tab" role="tab" aria-selected="true" aria-controls="demo-panel" data-demo="hierarchy">Hierarchy in action</button>
+          <button id="demo-tab-single" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="single">Early cycle forecasting</button>
+          <button id="demo-tab-online" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="online">Online point estimation</button>
         </div>
-        <div class="demo-caption">
-          <div><h3 id="demo-title">One forecast, three levels</h3><p id="demo-description">A recorded forward pass on a held-out cell. The three hierarchy levels update at different frequencies. Coloured curves show their decoded predictions; black shows the measured state of health.</p></div>
-          <div class="playback-control"><label for="playback-rate">Playback speed</label><select id="playback-rate"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+        <div class="demo-panel" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-hierarchy">
+          <div class="demo-caption">
+            <div><h3 id="demo-title">One forecast, three levels</h3><p id="demo-description">The first ten cycles of voltage, current and temperature are used to forecast a held-out cell’s length-normalised state-of-health trajectory. The three hierarchy levels refine their predictions at different frequencies. Coloured curves show their predictions; black shows the measured trajectory.</p></div>
+            <div class="playback-control"><label for="playback-rate">Playback speed</label><select id="playback-rate"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+          </div>
+          <div class="video-stage">
+            <video id="demo-video" controls playsinline preload="metadata" poster="assets/images/hrrm_refinement.jpg" aria-label="HRRM forecast refinement across three hierarchy levels">
+              <source src="assets/videos/hrrm_refinement.mp4" type="video/mp4">
+              Your browser does not support embedded video. <a href="assets/videos/hrrm_refinement.mp4">Open the video</a>.
+            </video>
+          </div>
         </div>
-      </div>
-      <div class="task-notes">
-        <article><span class="task-label">Early-cycle forecasting</span><h3>How will this cell age?</h3><p>The first ten cycles of voltage, current and temperature are used to predict a length-normalised state-of-health trajectory.</p></article>
-        <article><span class="task-label">Online point estimation</span><h3>How healthy is it now?</h3><p>A moving window of the most recent ten cycles is used to estimate the cell’s current state of health.</p></article>
       </div>
     </section>
     <section class="architecture-section page-width" id="architecture" aria-labelledby="architecture-title">

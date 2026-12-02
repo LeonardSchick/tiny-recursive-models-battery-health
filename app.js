@@ -3,27 +3,38 @@ const demos = {
     src: 'assets/videos/hrrm_refinement.mp4',
     poster: 'assets/images/hrrm_refinement.jpg',
     title: 'One forecast, three levels',
-    description: 'A recorded forward pass on a held-out cell. The three hierarchy levels update at different frequencies. Coloured curves show their decoded predictions; black shows the measured state of health.',
+    description: 'The first ten cycles of voltage, current and temperature are used to forecast a held-out cell’s length-normalised state-of-health trajectory. The three hierarchy levels refine their predictions at different frequencies. Coloured curves show their predictions; black shows the measured trajectory.',
     label: 'HRRM forecast refinement across three hierarchy levels'
   },
   single: {
     src: 'assets/videos/hrrm_refinement_single.mp4',
     poster: 'assets/images/hrrm_refinement_single.jpg',
     title: 'Early cycle forecasting',
-    description: 'The prediction is decoded repeatedly as the model refines its internal states during one forward pass. Blue shows the evolving forecast; black shows the measured state-of-health trajectory.',
+    description: 'The first ten cycles of voltage, current and temperature are used to forecast a length-normalised state-of-health trajectory. Blue shows the forecast refining during one forward pass; black shows the measured trajectory.',
     label: 'HRRM forecast refinement for a single held-out cell'
   },
   online: {
     src: 'assets/videos/online_prediction_reveal.mp4',
     poster: 'assets/images/online_prediction_reveal.jpg',
     title: 'Online point estimation',
-    description: 'Three held-out cells from the Geslin, MIT and HUST datasets. The orange band marks the ten-cycle input window, the red dot the current estimate, and blue the estimates made so far.',
+    description: 'A moving window of the most recent ten cycles is used to estimate the cell’s current state of health. For held-out cells from Geslin, MIT and HUST, orange marks the input window, red the current estimate, and blue the estimates made so far.',
     label: 'Online state-of-health estimation on three held-out cells'
   }
 };
 const video = document.querySelector('#demo-video');
 const speed = document.querySelector('#playback-rate');
 const demoTabs = [...document.querySelectorAll('[data-demo]')];
+const demoViewer = document.querySelector('.demo-viewer');
+const demoCaption = document.querySelector('.demo-caption');
+const demoTabList = document.querySelector('.demo-tabs');
+function fitDemoViewer() {
+  const tabSpacing = parseFloat(getComputedStyle(demoTabList).marginBottom);
+  const infoHeight = demoCaption.getBoundingClientRect().height + demoTabList.getBoundingClientRect().height + tabSpacing;
+  demoViewer.style.setProperty('--demo-info-height', `${Math.ceil(infoHeight)}px`);
+}
+const demoLayoutObserver = new ResizeObserver(fitDemoViewer);
+demoLayoutObserver.observe(demoCaption);
+demoLayoutObserver.observe(demoTabList);
 function selectDemo(name, focus = false, centre = false) {
   const demo = demos[name];
   if (!demo) return;
@@ -43,7 +54,8 @@ function selectDemo(name, focus = false, centre = false) {
     tab.tabIndex = selected ? 0 : -1;
     if (selected && focus) tab.focus();
   });
-  if (centre) requestAnimationFrame(() => centreViewer(video.parentElement));
+  fitDemoViewer();
+  if (centre) requestAnimationFrame(() => centreViewer(demoViewer));
 }
 function tabKeyboard(event, tabs, select) {
   let index = tabs.indexOf(event.currentTarget);
@@ -268,7 +280,7 @@ document.querySelectorAll('a[href="#demos"]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
     history.pushState(null, '', '#demos');
-    centreViewer(document.querySelector('.video-stage'));
+    centreViewer(demoViewer);
   });
 });
 document.querySelector('#fullscreen').addEventListener('click', async () => {
@@ -301,7 +313,7 @@ function openHash() {
     if (state.name !== name || !state.pdf) loadDocument(name);
     requestAnimationFrame(() => centreViewer(reader, false));
   } else if (location.hash === '#demos') {
-    requestAnimationFrame(() => centreViewer(document.querySelector('.video-stage'), false));
+    requestAnimationFrame(() => centreViewer(demoViewer, false));
   }
 }
 window.addEventListener('popstate', openHash);
