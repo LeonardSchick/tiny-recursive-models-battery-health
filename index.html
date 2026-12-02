@@ -27,6 +27,11 @@
   </header>
   <main id="main">
     <section class="hero page-width" id="overview" aria-labelledby="hero-title">
+      <div class="hero-motion" aria-hidden="true">
+        <video id="hero-video" muted loop playsinline preload="metadata" poster="assets/images/hrrm_refinement_single.jpg" tabindex="-1">
+          <source src="assets/videos/hrrm_refinement_single.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow">Machine learning · Time-series regression</p>
         <h1 id="hero-title">Recursive models<br>for <em>battery health.</em></h1>
@@ -41,6 +46,7 @@
         <div class="paper-cover"><img src="assets/images/thesis-cover.png" width="778" height="1100" alt="Cover of Leonard Schick’s master’s thesis, Exploring Tiny Recursive Models for Time-Series Regression: Battery State-of-Health Prediction" fetchpriority="high"></div>
         <span class="cover-caption">Explore the full thesis</span>
       </a>
+      <button id="hero-motion-toggle" class="hero-motion-toggle" type="button">Pause background</button>
     </section>
     <div class="study-facts page-width" aria-label="Study scope">
       <p><strong>368</strong><span>battery cells</span></p>
@@ -55,8 +61,8 @@
       </div>
       <div class="demo-tabs" role="tablist" aria-label="Prediction demonstrations">
         <button id="demo-tab-hierarchy" class="demo-tab" role="tab" aria-selected="true" aria-controls="demo-panel" data-demo="hierarchy">Hierarchy in action</button>
-        <button id="demo-tab-single" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="single">Single-cell refinement</button>
-        <button id="demo-tab-online" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="online">Online estimation</button>
+        <button id="demo-tab-single" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="single">Early cycle forecasting</button>
+        <button id="demo-tab-online" class="demo-tab" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="online">Online point estimation</button>
       </div>
       <div class="demo-panel" id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-hierarchy">
         <div class="video-stage">
@@ -89,7 +95,7 @@
           </div>
           <div class="reader-toolbar" aria-label="Document controls">
             <div class="page-controls"><button id="previous-page" class="reader-button" type="button" disabled>Previous</button><label class="page-input-label" for="page-number">Page</label><input id="page-number" type="number" value="1" min="1" aria-label="Page number" inputmode="numeric"><span class="page-total">of <span id="page-count">—</span></span><button id="next-page" class="reader-button" type="button" disabled>Next</button></div>
-            <div class="zoom-controls"><button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="fit-page" class="reader-button" type="button" title="Fit to width">Fit</button><button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="fullscreen" class="icon-button fullscreen-button" type="button" aria-label="View document fullscreen" title="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="zoom-controls"><button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="fit-page" class="reader-button" type="button" title="Fit the entire page">Fit page</button><button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="fullscreen" class="icon-button fullscreen-button" type="button" aria-label="View document fullscreen" title="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
           <div id="document-panel" role="tabpanel" aria-labelledby="presentation" tabindex="0">
             <div class="pdf-viewport" id="pdf-viewport" aria-busy="true">

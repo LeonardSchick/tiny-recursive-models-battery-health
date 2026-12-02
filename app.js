@@ -9,14 +9,14 @@ const demos = {
   single: {
     src: 'assets/videos/hrrm_refinement_single.mp4',
     poster: 'assets/images/hrrm_refinement_single.jpg',
-    title: 'A closer look at one cell',
+    title: 'Early cycle forecasting',
     description: 'The prediction is decoded repeatedly as the model refines its internal states during one forward pass. Blue shows the evolving forecast; black shows the measured state-of-health trajectory.',
     label: 'HRRM forecast refinement for a single held-out cell'
   },
   online: {
     src: 'assets/videos/online_prediction_reveal.mp4',
     poster: 'assets/images/online_prediction_reveal.jpg',
-    title: 'Estimating health through a battery’s life',
+    title: 'Online point estimation',
     description: 'Three held-out cells from the Geslin, MIT and HUST datasets. The orange band marks the ten-cycle input window, the red dot the current estimate, and blue the estimates made so far.',
     label: 'Online state-of-health estimation on three held-out cells'
   }
@@ -24,7 +24,7 @@ const demos = {
 const video = document.querySelector('#demo-video');
 const speed = document.querySelector('#playback-rate');
 const demoTabs = [...document.querySelectorAll('[data-demo]')];
-function selectDemo(name, focus = false) {
+function selectDemo(name, focus = false, centre = false) {
   const demo = demos[name];
   if (!demo) return;
   video.pause();
@@ -43,6 +43,7 @@ function selectDemo(name, focus = false) {
     tab.tabIndex = selected ? 0 : -1;
     if (selected && focus) tab.focus();
   });
+  if (centre) requestAnimationFrame(() => centreViewer(video.parentElement));
 }
 function tabKeyboard(event, tabs, select) {
   let index = tabs.indexOf(event.currentTarget);
@@ -55,12 +56,47 @@ function tabKeyboard(event, tabs, select) {
   select(tabs[index], true);
 }
 demoTabs.forEach(tab => {
-  tab.addEventListener('click', () => selectDemo(tab.dataset.demo));
-  tab.addEventListener('keydown', event => tabKeyboard(event, demoTabs, (target, focus) => selectDemo(target.dataset.demo, focus)));
+  tab.addEventListener('click', () => selectDemo(tab.dataset.demo, false, true));
+  tab.addEventListener('keydown', event => tabKeyboard(event, demoTabs, (target, focus) => selectDemo(target.dataset.demo, focus, true)));
 });
 speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
 // A single-cell view keeps the plot legible on a narrow screen.
 if (window.matchMedia('(max-width: 620px)').matches) selectDemo('single');
+
+const heroVideo = document.querySelector('#hero-video');
+const heroToggle = document.querySelector('#hero-motion-toggle');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let heroPaused = motionPreference.matches;
+let heroVisible = true;
+heroVideo.muted = true;
+heroVideo.playbackRate = 2;
+function updateHeroPlayback() {
+  const shouldPlay = !heroPaused && heroVisible && !document.hidden && video.paused;
+  if (shouldPlay) heroVideo.play().catch(error => {
+    if (error.name === 'NotAllowedError') {
+      heroPaused = true;
+      heroToggle.textContent = 'Play background';
+    }
+  });
+  else heroVideo.pause();
+  heroToggle.textContent = heroPaused ? 'Play background' : 'Pause background';
+}
+heroToggle.addEventListener('click', () => {
+  heroPaused = !heroPaused;
+  updateHeroPlayback();
+});
+motionPreference.addEventListener('change', event => {
+  heroPaused = event.matches;
+  updateHeroPlayback();
+});
+new IntersectionObserver(entries => {
+  heroVisible = entries[0].isIntersecting;
+  updateHeroPlayback();
+}).observe(document.querySelector('.hero'));
+document.addEventListener('visibilitychange', updateHeroPlayback);
+video.addEventListener('play', updateHeroPlayback);
+video.addEventListener('pause', updateHeroPlayback);
+updateHeroPlayback();
 
 const documents = {
   presentation: {file: 'assets/documents/presentation.pdf', title: 'Master’s thesis presentation', label: 'Presentation', download: 'Leonard_Schick_Presentation.pdf'},
@@ -131,9 +167,12 @@ async function renderPage() {
     const page = await pdf.getPage(number);
     if (renderId !== state.render) return;
     const base = page.getViewport({scale: 1});
-    const padding = parseFloat(getComputedStyle(viewport).paddingLeft) + parseFloat(getComputedStyle(viewport).paddingRight);
-    const width = Math.max(180, viewport.clientWidth - padding - 2);
-    const cssScale = width / base.width * zoom;
+    const style = getComputedStyle(viewport);
+    const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    const width = Math.max(1, viewport.clientWidth - paddingX - 2);
+    const height = Math.max(1, viewport.clientHeight - paddingY - 2);
+    const cssScale = Math.min(width / base.width, height / base.height) * zoom;
     const display = page.getViewport({scale: cssScale});
     const density = Math.min(window.devicePixelRatio || 1, 2);
     const rendered = page.getViewport({scale: cssScale * density});
@@ -150,6 +189,7 @@ async function renderPage() {
     status.hidden = true;
     viewport.setAttribute('aria-busy', 'false');
     viewport.scrollTop = 0;
+    if (zoom === 1) viewport.scrollLeft = 0;
   } catch (error) {
     if (renderId !== state.render || error.name === 'RenderingCancelledException') return;
     console.error('Document page could not be rendered.', error);
@@ -222,11 +262,28 @@ documentTabs.forEach(tab => {
     history.replaceState(null, '', `#${target.dataset.document}`);
   }));
 });
+function centreViewer(element, animate = true) {
+  const header = document.querySelector('.site-header').getBoundingClientRect().height;
+  const bounds = element.getBoundingClientRect();
+  const space = window.innerHeight - header;
+  const top = window.scrollY + bounds.top - header - (space - bounds.height) / 2;
+  const behavior = animate && !motionPreference.matches ? 'smooth' : 'instant';
+  window.scrollTo({top: Math.max(0, top), behavior});
+}
 document.querySelectorAll('[data-open-document]').forEach(link => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
     const name = link.dataset.openDocument;
     if (state.name !== name || !state.pdf) loadDocument(name);
-    setTimeout(() => reader.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'}), 0);
+    history.pushState(null, '', `#${name}`);
+    centreViewer(reader);
+  });
+});
+document.querySelectorAll('a[href="#demos"]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    history.pushState(null, '', '#demos');
+    centreViewer(document.querySelector('.video-stage'));
   });
 });
 document.querySelector('#fullscreen').addEventListener('click', async () => {
@@ -253,4 +310,14 @@ const observer = new IntersectionObserver(entries => {
   }
 }, {rootMargin: '350px'});
 observer.observe(reader);
-if (location.hash === '#thesis' || location.hash === '#presentation') loadDocument(location.hash.slice(1));
+function openHash() {
+  if (location.hash === '#thesis' || location.hash === '#presentation') {
+    const name = location.hash.slice(1);
+    if (state.name !== name || !state.pdf) loadDocument(name);
+    requestAnimationFrame(() => centreViewer(reader, false));
+  } else if (location.hash === '#demos') {
+    requestAnimationFrame(() => centreViewer(document.querySelector('.video-stage'), false));
+  }
+}
+window.addEventListener('popstate', openHash);
+openHash();
