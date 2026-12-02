@@ -81,6 +81,20 @@
         <article><span class="task-label">Online point estimation</span><h3>How healthy is it now?</h3><p>A moving window of the most recent ten cycles is used to estimate the cell’s current state of health.</p></article>
       </div>
     </section>
+    <section class="architecture-section page-width" id="architecture" aria-labelledby="architecture-title">
+      <div class="architecture-copy">
+        <p class="eyebrow">Model architecture</p>
+        <h2 id="architecture-title">The regression TRM.</h2>
+        <p>A shared Transformer encoder repeatedly refines a latent state and a prediction state. The same encoder weights are reused throughout the recursion.</p>
+        <p>A cross-attention output head maps the prediction state to continuous battery-health outputs.</p>
+      </div>
+      <figure class="architecture-figure">
+        <a href="assets/documents/trm-architecture.pdf" target="_blank" rel="noopener" aria-label="Open full-size TRM architecture diagram">
+          <img src="assets/images/trm-architecture.png" width="774" height="1800" loading="lazy" alt="Regression TRM architecture: input, prediction and latent states feed a shared Transformer encoder, with recursive state updates and a cross-attention output head.">
+        </a>
+        <figcaption><a href="assets/documents/trm-architecture.pdf" target="_blank" rel="noopener">View full-size diagram</a></figcaption>
+      </figure>
+    </section>
     <section class="reading-section" id="documents" aria-labelledby="documents-title">
       <div class="page-width">
         <div class="section-heading">

@@ -69,7 +69,7 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 let heroPaused = motionPreference.matches;
 let heroVisible = true;
 heroVideo.muted = true;
-heroVideo.playbackRate = 2;
+heroVideo.playbackRate = 6;
 function updateHeroPlayback() {
   const shouldPlay = !heroPaused && heroVisible && !document.hidden && video.paused;
   if (shouldPlay) heroVideo.play().catch(error => {
